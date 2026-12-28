@@ -8,6 +8,7 @@ SENDER = ''
 RECEIVER = ''
 
 def send_email(image_path):
+    print('send_email function started')
     # email_message = EmailMessage()
     # image_type = filetype.guess(image_path)
     
@@ -26,6 +27,7 @@ def send_email(image_path):
     # gmail.quit()
     
     print(f"Email was sent using {image_path}.")
+    print('send_email function ended')
     
     
 if __name__ == '__main__':
