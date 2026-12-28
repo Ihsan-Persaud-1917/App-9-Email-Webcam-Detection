@@ -25,7 +25,7 @@ def send_email(image_path):
     # gmail.sendmail(SENDER, RECEIVER, email_message.as_string())
     # gmail.quit()
     
-    print('Email was sent.')
+    print(f"Email was sent using {image_path}.")
     
     
 if __name__ == '__main__':
