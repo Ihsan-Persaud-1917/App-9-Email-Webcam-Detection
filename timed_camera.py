@@ -1,3 +1,4 @@
+
 import cv2
 import streamlit as st
 from datetime import datetime
@@ -7,22 +8,28 @@ start = st.button('Start Camera')
 
 if start:
     streamlit_image = st.image([])
-    camera =cv2.VideoCapture(0)
-    
+    camera = cv2.VideoCapture(0)
+
     while True:
         check, frame = camera.read()
+
+        if not check:
+            st.error('Could not access camera.')
+            camera.release()
+            st.stop()
+
         frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        
+
         # Get the current time as a datetime object
         now = datetime.now()
-        
+
         # Get day and time and then add them to the frame
         cv2.putText(img=frame, text=now.strftime('%A'), org=(30, 80),
                     fontFace=cv2.FONT_HERSHEY_PLAIN, fontScale=3, color=(255, 255, 255),
                     thickness=2, lineType=cv2.LINE_AA)
-        
+
         cv2.putText(img=frame, text=now.strftime('%H:%M:%S'), org=(30, 140),
                     fontFace=cv2.FONT_HERSHEY_PLAIN, fontScale=3, color=(255, 0, 0),
                     thickness=2, lineType=cv2.LINE_AA)
-        
+
         streamlit_image.image(frame)
