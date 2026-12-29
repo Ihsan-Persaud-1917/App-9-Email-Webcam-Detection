@@ -62,9 +62,7 @@ while True:
     if status_list[0] == 1 and status_list[1] == 0:
         email_thread = Thread(target=send_email, args=(image_with_object, ))
         email_thread.daemon = True
-        
-
-        
+    
         email_thread.start()
         
     
